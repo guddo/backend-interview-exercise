@@ -6,13 +6,17 @@ It runs locally with no AWS account. Postgres runs in Docker, and an in-process 
 
 ## Setup
 
-You need Node 22 and Docker.
+You work on your own laptop, with the coding agent you normally use. The agent tool is your choice. We look at how you work with it, not at which tool it is.
+
+You need git, Node 22, Docker running and an internet connection. If you use nvm, run `nvm use` in the repo first.
 
 ```bash
 npm run setup
 ```
 
-This installs dependencies, starts Postgres on port 5433, runs the migrations, loads seed data and runs the tests. It takes about a minute.
+This installs dependencies, starts Postgres on port 5433, runs the migrations, loads seed data and runs the tests. It takes about a minute, or longer the first time Docker downloads the Postgres image.
+
+`AGENTS.md` holds the conventions for this repo. Most coding agents read it. If yours does not, point it there.
 
 Then start the service on port 3000:
 

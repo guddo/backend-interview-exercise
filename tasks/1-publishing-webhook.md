@@ -1,6 +1,6 @@
 # Task 1: publishing webhook consumer
 
-20 minutes. Use Claude Code.
+20 minutes. Use your coding agent.
 
 ## Context
 
@@ -47,7 +47,7 @@ The response codes for a duplicate, a stale event or an unknown item are your ch
 ## How to work
 
 1. Before you build, tell us in a minute or two what you would spike or check first, and why.
-2. Then drive Claude Code to build it. Talk us through what you ask it and what you check.
+2. Then drive your coding agent to build it. Talk us through what you ask it and what you check.
 3. `fixtures/webhooks/` has sample deliveries for the seeded data. With the service running, send them with:
 
    ```bash
