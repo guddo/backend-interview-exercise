@@ -1,0 +1,31 @@
+{
+  "name": "content-approval-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "npm ci && docker compose up -d --wait && npm run migrate && npm run seed && npm test",
+    "migrate": "tsx src/data/migrate.ts",
+    "seed": "tsx scripts/seed.ts",
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "send-webhook": "tsx scripts/send-webhook.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "task2": "TASKS=1 vitest run"
+  },
+  "dependencies": {
+    "fastify": "^5.12.8",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

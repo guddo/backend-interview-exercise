@@ -1,0 +1,11 @@
+{
+  "tenant": "acme",
+  "body": {
+    "deliveryId": "dlv_7f3a03",
+    "type": "item.unpublished",
+    "tenantId": "acme",
+    "itemId": "00000000-0000-4000-8000-000000000001",
+    "sequence": 3,
+    "occurredAt": "2026-12-01T11:00:00Z"
+  }
+}

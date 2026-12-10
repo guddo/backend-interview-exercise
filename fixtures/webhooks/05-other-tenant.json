@@ -1,0 +1,12 @@
+{
+  "tenant": "globex",
+  "body": {
+    "deliveryId": "dlv_9b2c01",
+    "type": "item.published",
+    "tenantId": "globex",
+    "itemId": "00000000-0000-4000-8000-000000000002",
+    "sequence": 1,
+    "publishedUrl": "https://portal.globex.example/content/newsletter",
+    "occurredAt": "2026-12-01T09:30:00Z"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "tenant": "acme",
+  "body": {
+    "deliveryId": "dlv_7f3a10",
+    "type": "item.published",
+    "tenantId": "acme",
+    "itemId": "00000000-0000-4000-8000-000000000003",
+    "sequence": 1,
+    "publishedUrl": "https://portal.acme.example/content/patient-leaflet",
+    "occurredAt": "2026-12-01T12:00:00Z"
+  }
+}

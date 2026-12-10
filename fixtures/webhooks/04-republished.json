@@ -1,0 +1,12 @@
+{
+  "tenant": "acme",
+  "body": {
+    "deliveryId": "dlv_7f3a02",
+    "type": "item.published",
+    "tenantId": "acme",
+    "itemId": "00000000-0000-4000-8000-000000000001",
+    "sequence": 2,
+    "publishedUrl": "https://portal.acme.example/content/dosing-guide-q1-v2",
+    "occurredAt": "2026-12-01T10:00:00Z"
+  }
+}
