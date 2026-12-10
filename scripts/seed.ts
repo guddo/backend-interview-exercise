@@ -27,7 +27,8 @@ export async function seed(): Promise<void> {
     );
     if (item.status === 'approved' || item.status === 'rejected') {
       await pool.query(
-        `INSERT INTO reviews (tenant_id, item_id, reviewer, decision) VALUES ($1, $2, 'reviewer@example.com', $3)`,
+        `INSERT INTO reviews (tenant_id, item_id, reviewer, decision, source)
+         VALUES ($1, $2, 'reviewer@example.com', $3, 'single')`,
         [item.tenantId, item.id, item.status],
       );
     }

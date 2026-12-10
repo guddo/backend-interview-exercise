@@ -34,7 +34,7 @@ export function createApprovalService(bus: EventBus) {
         if (current.status !== 'pending') {
           throw new ConflictError(`content item ${input.itemId} is ${current.status}, not pending`);
         }
-        await insertReview(tx, input);
+        await insertReview(tx, { ...input, source: 'single' });
         return setStatus(tx, input.tenantId, input.itemId, input.decision);
       });
 
@@ -63,6 +63,7 @@ export function createApprovalService(bus: EventBus) {
             reviewer: input.reviewer,
             decision: 'approved',
             comment: input.comment,
+            source: 'bulk',
           });
           await setStatus(tx, item.tenantId, item.id, 'approved');
         });
