@@ -15,7 +15,7 @@
     "send-webhook": "tsx scripts/send-webhook.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "task2": "TASKS=1 vitest run"
+    "task2": "vitest run --mode tasks"
   },
   "dependencies": {
     "fastify": "^5.12.8",
