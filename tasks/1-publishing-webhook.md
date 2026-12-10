@@ -42,6 +42,8 @@ Body:
 - An older event never overwrites a newer one.
 - A delivery can only change an item of the tenant that signed it.
 
+The response codes for a duplicate, a stale event or an unknown item are your choice. Be ready to say why.
+
 ## How to work
 
 1. Before you build, tell us in a minute or two what you would spike or check first, and why.
