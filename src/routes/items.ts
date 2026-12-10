@@ -52,6 +52,31 @@ export async function itemRoutes(app: FastifyInstance, opts: { approvals: Approv
     async (req) => ({ items: await getItems(req.tenantId, req.query.status) }),
   );
 
+  app.post<{ Body: { itemIds?: string[]; all?: boolean; comment?: string } }>(
+    '/items/bulk-approve',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            itemIds: { type: 'array', minItems: 1, items: { type: 'string', format: 'uuid' } },
+            all: { type: 'boolean' },
+            comment: { type: 'string', maxLength: 2000 },
+          },
+        },
+      },
+    },
+    async (req) =>
+      opts.approvals.bulkApprove({
+        tenantId: req.tenantId,
+        reviewer: req.userId,
+        itemIds: req.body.itemIds,
+        all: req.body.all,
+        comment: req.body.comment,
+      }),
+  );
+
   app.get<{ Params: { id: string } }>('/items/:id', { schema: { params: idParams } }, async (req) =>
     getItem(req.tenantId, req.params.id),
   );

@@ -58,3 +58,20 @@ export async function setStatus(db: Db, tenantId: string, id: string, status: It
   );
   return rows[0]!;
 }
+
+export async function findForApproval(db: Db, tenantId: string, ids: string[]): Promise<ContentItem[]> {
+  const { rows } = await db.query<ContentItem>(
+    `SELECT ${COLUMNS} FROM content_items
+     WHERE tenant_id = $1 AND id = ANY($2::uuid[])
+     ORDER BY created_at, id`,
+    [tenantId, ids],
+  );
+  return rows;
+}
+
+export async function findAllPending(db: Db): Promise<ContentItem[]> {
+  const { rows } = await db.query<ContentItem>(
+    `SELECT ${COLUMNS} FROM content_items WHERE status = 'pending' ORDER BY created_at, id`,
+  );
+  return rows;
+}
