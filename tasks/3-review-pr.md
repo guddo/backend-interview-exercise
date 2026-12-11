@@ -9,7 +9,7 @@ A coding agent wrote the change on branch `agent/feature-bulk-approve` from this
 CI is green.
 
 ```bash
-git diff main...agent/feature-bulk-approve
+git diff main...origin/agent/feature-bulk-approve
 ```
 
 Review it as you would a colleague's pull request. For each comment, say whether it blocks the merge. Then tell us: would you merge it?
